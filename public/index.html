@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amala Ibadan</title>
+
+<link rel="stylesheet" href="styles.css">
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+  <div class="logo-area">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_-6Vbc8fpv9YI3rPeJToKmhXLr9rPxrasLQ&s">
+    <div>
+      <h1>Amala Ibadan</h1>
+      <p>Authentic Nigerian Dishes</p>
+    </div>
+  </div>
+
+  <button class="cart-icon" onclick="toggleCart()">
+    🛒 <span id="cart-count">0</span>
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="video-hero">
+  <video autoplay muted loop playsinline>
+    <source src="amibd.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="video-overlay">
+    <h1>Amala Ibadan</h1>
+    <p>Authentic Nigerian Dishes</p>
+    <button onclick="scrollToMenu()">Order Now</button>
+  </div>
+</section>
+
+
+<!-- MENU -->
+<section id="menu" class="container">
+  <h2>Our Menu</h2>
+
+  <div class="foods" id="food-items"></div>
+</section>
+
+<!-- CART -->
+<div class="cart-modal" id="cart-section">
+  <div class="cart-box">
+    <h3>Your Cart</h3>
+    <ul id="cart-list"></ul>
+    <p class="total">Total: ₦<span id="total">0</span></p>
+
+    <button onclick="openCheckout()">Proceed to Checkout</button>
+    <button class="close" onclick="toggleCart()">Close</button>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="checkout-modal" id="checkout">
+  <div class="checkout-box">
+    <h3>Customer Details</h3>
+
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email Address" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+    <textarea id="address" placeholder="Delivery Address" required></textarea>
+
+    <button onclick="payWithPaystack()">Pay Now</button>
+    <button class="close" onclick="closeCheckout()">Cancel</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Amala Ibadan</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
